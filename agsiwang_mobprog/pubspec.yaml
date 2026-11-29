@@ -18,9 +18,7 @@ dev_dependencies:
 
 flutter:
   assets:
-    - assets/assets/images/loopy.jpg
-    - assets/assets/images/loopy2.jpg
-    - assets/assets/images/lily.jpg
+    - assets/assets/images/
   fonts:
     - family: Klavika
       fonts:

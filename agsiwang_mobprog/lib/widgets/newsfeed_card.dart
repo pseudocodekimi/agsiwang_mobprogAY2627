@@ -105,11 +105,8 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 15.r,
-                  backgroundColor: fbLightPrimary,
-                  backgroundImage: const AssetImage(
-                    'assets/assets/images/loopy.jpg',
+                  backgroundImage: const AssetImage('assets/assets/images/loopybb.png'),
                   ),
-                ),
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Container(
