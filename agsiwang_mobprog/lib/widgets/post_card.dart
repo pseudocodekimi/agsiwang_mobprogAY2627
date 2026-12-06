@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({
+class PostCard extends StatelessWidget {
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -14,6 +14,8 @@ class NewsFeedCard extends StatelessWidget {
     this.hasImage = false,
     this.imageAsset,
     this.avatarAsset,
+    this.imageUrl,
+    this.profileImageUrl,
   });
 
   final String userName;
@@ -23,9 +25,12 @@ class NewsFeedCard extends StatelessWidget {
   final bool hasImage;
   final String? imageAsset;
   final String? avatarAsset;
+  final String? imageUrl;
+  final String? profileImageUrl;
 
   @override
   Widget build(BuildContext context) {
+    final avatarPath = profileImageUrl ?? avatarAsset;
     return Card(
       margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       clipBehavior: Clip.antiAlias,
@@ -39,9 +44,12 @@ class NewsFeedCard extends StatelessWidget {
                 CircleAvatar(
                   radius: 22.r,
                   backgroundColor: fbLightPrimary,
-                  backgroundImage:
-                      avatarAsset == null ? null : AssetImage(avatarAsset!),
-                  child: avatarAsset == null
+                  backgroundImage: avatarPath == null || avatarPath.isEmpty
+                      ? null
+                      : avatarPath.startsWith('http')
+                      ? NetworkImage(avatarPath)
+                      : AssetImage(avatarPath),
+                  child: avatarPath == null || avatarPath.isEmpty
                       ? const Icon(Icons.person, color: fbPrimary)
                       : null,
                 ),
@@ -57,7 +65,11 @@ class NewsFeedCard extends StatelessWidget {
                       ),
                       Row(
                         children: [
-                          CustomText(text: date, fontSize: 12, color: Colors.grey),
+                          CustomText(
+                            text: date,
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
                           SizedBox(width: 5.w),
                           Icon(Icons.public, size: 14.sp, color: Colors.grey),
                         ],
@@ -74,10 +86,10 @@ class NewsFeedCard extends StatelessWidget {
             ),
             SizedBox(height: 10.h),
             CustomText(text: postContent, fontSize: 14),
-            if (hasImage) ...[
+            if (hasImage || imageUrl != null || imageAsset != null) ...[
               SizedBox(height: 10.h),
-              _PostImage(assetPath: imageAsset),
-            ],
+              _PostImage(assetPath: imageUrl ?? imageAsset),
+            ], // Display the image if hasImage is true or if imageUrl or imageAsset is provided
             SizedBox(height: 8.h),
             Row(
               children: [
@@ -89,15 +101,34 @@ class NewsFeedCard extends StatelessWidget {
                   color: fbDarkPrimary,
                 ),
                 const Spacer(),
-                const CustomText(text: '0 comments', fontSize: 12, color: Colors.grey),
+                const CustomText(
+                  text: '3 comments',
+                  fontSize: 12,
+                  color: Colors.grey,
+                ),
               ],
             ),
             Divider(height: 18.h),
             Row(
               children: [
-                Expanded(child: _PostAction(icon: Icons.thumb_up_outlined, label: 'Like')),
-                Expanded(child: _PostAction(icon: Icons.mode_comment_outlined, label: 'Comment')),
-                Expanded(child: _PostAction(icon: Icons.share_outlined, label: 'Share')),
+                Expanded(
+                  child: _PostAction(
+                    icon: Icons.thumb_up_outlined,
+                    label: 'Like',
+                  ),
+                ),
+                Expanded(
+                  child: _PostAction(
+                    icon: Icons.mode_comment_outlined,
+                    label: 'Comment',
+                  ),
+                ),
+                Expanded(
+                  child: _PostAction(
+                    icon: Icons.share_outlined,
+                    label: 'Share',
+                  ),
+                ),
               ],
             ),
             Divider(height: 18.h),
@@ -105,12 +136,17 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 15.r,
-                  backgroundImage: const AssetImage('assets/assets/images/loopybb.png'),
+                  backgroundImage: const AssetImage(
+                    'assets/assets/images/loopybb.png',
                   ),
+                ),
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 10.h,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.grey.shade200,
                       borderRadius: BorderRadius.circular(20.r),
@@ -155,8 +191,8 @@ class _PostImage extends StatelessWidget {
       );
     }
 
-    return Image.asset(
-      path,
+    return Image(
+      image: path.startsWith('http') ? NetworkImage(path) : AssetImage(path),
       width: double.infinity,
       height: 220.h,
       fit: BoxFit.cover,
@@ -165,7 +201,11 @@ class _PostImage extends StatelessWidget {
         width: double.infinity,
         color: Colors.grey.shade200,
         alignment: Alignment.center,
-        child: Icon(Icons.broken_image_outlined, size: 48.sp, color: Colors.grey),
+        child: Icon(
+          Icons.broken_image_outlined,
+          size: 48.sp,
+          color: Colors.grey,
+        ),
       ),
     );
   }
@@ -183,7 +223,9 @@ class _PostAction extends StatelessWidget {
       onPressed: () {},
       icon: Icon(icon, size: 18.sp, color: fbDarkPrimary),
       label: CustomText(text: label, fontSize: 12, color: fbDarkPrimary),
-      style: TextButton.styleFrom(padding: EdgeInsets.symmetric(horizontal: 2.w)),
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.symmetric(horizontal: 2.w),
+      ),
     );
   }
 }

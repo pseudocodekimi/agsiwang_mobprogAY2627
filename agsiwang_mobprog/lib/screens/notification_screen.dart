@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../constants.dart';
-import '../widgets/notification.dart' as notification_widget;
+import '../widgets/custom_info.dart' as notification_widget;
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -20,7 +20,7 @@ class NotificationScreen extends StatelessWidget {
       avatarAsset: 'assets/assets/images/vivi.png',
     ),
     notification_widget.Notification(
-      name: 'anastasia',
+      name: 'Kate Agsiwang',
       post: 'Hello, World!',
       description: "liked si kate ulit's post",
       avatarAsset: 'assets/assets/images/loopybb.png',
@@ -68,9 +68,9 @@ class NotificationScreen extends StatelessWidget {
       avatarAsset: 'assets/assets/images/loopy2.jpg',
     ),
     notification_widget.Notification(
-      name: 'anastasia',
+      name: 'Kate Agsiwang',
       post: 'rb?',
-      description: "anastasia posted an update.",
+      description: "Kate Agsiwang posted an update.",
       avatarAsset: 'assets/assets/images/loopybb.png',
     ),
     notification_widget.Notification(
@@ -116,9 +116,9 @@ class NotificationScreen extends StatelessWidget {
       avatarAsset: 'assets/assets/images/pf3.png',
     ),
     notification_widget.Notification(
-      name: 'anastasia',
+      name: 'Kate Agsiwang',
       post: 'ble',
-      description: "anastasia posted an update.",
+      description: "Kate Agsiwang posted an update.",
       avatarAsset: 'assets/assets/images/loopybb.png',
     ),
     notification_widget.Notification(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -9,23 +9,15 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.only(top: 8, bottom: 12),
-      children: const [ 
-        /* GENERAL ENHANCEMENT PART:
-      - Every post below is a NewsFeedCard widget with its respective parameters, 
-      the posts consists of texts and images.
-      
-      ENHANCEMENT 1:
-      - The dynamic posts contains unique values for each parameter of each posts.
-      - There are dates associated with each post.
-      - The post has a parameter called the hasImage which determines whether an image is displayed or just plain text. */
-        NewsFeedCard(
-          userName: 'anastasia',
+      children: const [
+        PostCard(
+          userName: 'Kate Agsiwang',
           postContent: 'Hello po.',
           numOfLikes: 100,
           avatarAsset: 'assets/assets/images/loopybb.png',
           date: 'October 11',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'si kate ulit',
           postContent: 'Lilies<3',
           numOfLikes: 200,
@@ -34,7 +26,7 @@ class NewsFeedScreen extends StatelessWidget {
           imageAsset: 'assets/assets/images/lily.jpg',
           date: 'December 2',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'caramel',
           postContent: 'meow',
           numOfLikes: 87,
@@ -42,7 +34,7 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 3',
           hasImage: false,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'vivi',
           postContent: 'mommy labas tau',
           numOfLikes: 36,
@@ -51,7 +43,7 @@ class NewsFeedScreen extends StatelessWidget {
           imageAsset: 'assets/assets/images/vivi1.png',
           date: 'March 10',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'yara',
           postContent: 'sleep na q',
           numOfLikes: 72,
@@ -59,7 +51,7 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 3',
           hasImage: false,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'sawturn',
           postContent: 'mwhehehe hi',
           numOfLikes: 82,
@@ -67,7 +59,7 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'November 3',
           hasImage: false,
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'yara',
           postContent: 'reposted',
           numOfLikes: 65,
@@ -76,7 +68,7 @@ class NewsFeedScreen extends StatelessWidget {
           imageAsset: 'assets/assets/images/p1.jpg',
           date: 'November 18',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Leviticus',
           postContent: 'mimao xiaomingming',
           numOfLikes: 86,
@@ -84,8 +76,8 @@ class NewsFeedScreen extends StatelessWidget {
           date: 'October 30',
           hasImage: false,
         ),
-        NewsFeedCard(
-          userName: 'anastasia',
+        PostCard(
+          userName: 'Kate Agsiwang',
           postContent: 'dangwa stroll',
           numOfLikes: 65,
           hasImage: true,
@@ -93,7 +85,7 @@ class NewsFeedScreen extends StatelessWidget {
           imageAsset: 'assets/assets/images/p2.jpg',
           date: 'November 18',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'yara',
           postContent: 'ble',
           numOfLikes: 54,

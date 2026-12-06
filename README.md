@@ -2,16 +2,9 @@
 ### INF247MWA
 ### 2024-1003691
 
-Laboratory Activity 2: 
+Laboratory Activity 3: 
 
-In adding the posts and notifications I simply copy pasted what was already there in the newsfeed_screen.dart and from there, I modified the values of each post and notifications so that it shows a different content every widget call; by doing those, I was able to accomplish the general enhancement and enhancement 1.
+I implemented the PostCard widget to profile_screen.dart which allows that screen to have a wall of posts identical to that of what we have in the homepage. Another widget present is CustomButton which was called from the custom_button.dart, allowing the Follow and Message button to manifest in the profile screen’s output. CustomInformation widget on the other hand was called from the custom_info.dart which handles what image should be loaded whether it be a local project asset or an image online, if an image path is empty, it shows the default info icon.
 
-As for the Enhancement 2, I added a handler that detects taps in the bottom nav which updates the index, allowing the title of each section to be dynamic depending which bottom nav section is shown in the screen.
+The challenges encountered were modifying the parameters to accept both assets and images online, and a fallback in instances of an empty image path. Another challenge encountered was Profile screen was calling the missing CustomInformation which I added so it meets the desired output.
 
-For Enhancement 3, I added a 3rd item in the bottom nav bar called the profile button which has the person icon.
-
-I simply changed the name to 'Cocolette' in the line of code handling the title and index for Enhancement 4.
-
-For the last enhancement, I updated constants.dart to my preferred color palette.
-
-The challenges I encountered were mainly emulator issues such as the emulator running out of space and some unsynced files causing the app to run an older instance.

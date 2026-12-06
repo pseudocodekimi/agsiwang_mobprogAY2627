@@ -25,14 +25,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    /* ENHANCEMENT 4: 
-    - Personalized the app name, I used Cocolette as my app name. */
-    final title = _selectedIndex == 0 ? 'Cocolette' : _selectedIndex == 1 ? 'Notifications' : 'Profile'; 
-    /* ENHANCEMENT 2: 
-    - The line above this sets the title of the app bar based on the selected index of the bottom navigation bar.
-    - If the selected index is 0, the title is 'Helvetica', 
-    - If it's 1, the title is 'Notifications', 
-    - And if it's 2, the title is 'Profile'. */
+    final title = _selectedIndex == 0 ? 'Cocolette' : _selectedIndex == 1 
+    ? 'Notifications' 
+    : 'Kate Agsiwang'; // ENHANCEMENT 1: Changed the title of Profile to my name.
     return Scaffold(
       appBar: AppBar(
         backgroundColor: fbLightPrimary,
@@ -63,9 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _pageController.jumpToPage(index);
         },
         selectedItemColor: fbPrimary,
-        items: const [ /* ENHANCEMENT 3:
-        - These are the items in the bottom navigation bar, each with an icon and a label. 
-        - The first item is for the home/newsfeed screen, the second for notifications, and the third for the profile screen. */
+        items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.notifications), label: 'Notifications'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
