@@ -2,9 +2,6 @@
 ### INF247MWA
 ### 2024-1003691
 
-Laboratory Activity 3: 
+Laboratory Activity 4: 
 
-I implemented the PostCard widget to profile_screen.dart which allows that screen to have a wall of posts identical to that of what we have in the homepage. Another widget present is CustomButton which was called from the custom_button.dart, allowing the Follow and Message button to manifest in the profile screen’s output. CustomInformation widget on the other hand was called from the custom_info.dart which handles what image should be loaded whether it be a local project asset or an image online, if an image path is empty, it shows the default info icon.
-
-The challenges encountered were modifying the parameters to accept both assets and images online, and a fallback in instances of an empty image path. Another challenge encountered was Profile screen was calling the missing CustomInformation which I added so it meets the desired output.
-
+MaterialApp has named routes registered to it, with route names such as /details. The way the app opens is through the Navigator.pushNamed which is passes information through route arguments. Through this way, the app routes are kept in one place, helping organize apps containing multiple screens. In my application's context, it uses direct navigation which when a notification/post is tapped, Navigator.push opens MaterialPageRoute which builds the DetailScreen per post containing the values the post we tapped (outputs the values for each parameter present in the DetailScreen's constructor).
